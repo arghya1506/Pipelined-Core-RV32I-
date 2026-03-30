@@ -16,7 +16,7 @@ module DU(input wire [31:0]InstrD,PC_OutD,PC_Plus4D,ResultW,
           wire [2:0] ALU_ControlD;
           wire [31:0]ImmExtD,RD1D,RD2D;
           wire [4:0]RDD;
-          Control_Unit CU(.Op(InstrD[6:0]),.funct3(InstrD[14:12]),.funct7(InstrD[30]),.ResultSrc(ResultSrcD),
+          Control_Unit CU(.Op(InstrD[6:0]),.funct3(InstrD[14:12]),.funct7(InstrD[31:25]),.ResultSrc(ResultSrcD),
                           .ALUSrc(ALUSrcD),.ImmSrc(ImmSrcD),.MemWrite(MemWriteD),.RegWrite(RegWriteD),
                           .ALU_Control(ALU_ControlD),.branch(BranchD),.jal(JumpLinkD),
                           .jalr(JumpLinkRegisterD));
