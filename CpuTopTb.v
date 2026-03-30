@@ -1,4 +1,4 @@
-`include "CpuTop.v"
+`include "PipelinedTop.v"
 module CpuTopTb();
 reg clk,rst;
 CpuTop Risc_5(.clk(clk),.reset(rst));

@@ -1,31 +1,14 @@
-module Control_Unit(Z,L,LU,Op,funct3,funct7,PCSrc,ResultSrc,ALUSrc,ImmSrc,MemWrite,RegWrite,ALU_Control);
-input wire Z,L,LU;
+module Control_Unit(Op,funct3,funct7,ResultSrc,ALUSrc,ImmSrc,MemWrite,
+                     RegWrite,ALU_Control,branch,jal,jalr);
 input wire [6:0]funct7;
 input wire [6:0]Op;
 input wire [2:0]funct3;
-output wire [1:0]PCSrc,ResultSrc,ALUSrc;
+output wire [1:0],ResultSrc,ALUSrc;
 output wire MemWrite,RegWrite;
 output wire [1:0]ImmSrc;
 output wire [2:0]ALU_Control;
-wire branch,jal,jalr;
-wire BEQ_instr, BNE_instr, BLT_instr, BGE_instr, BLTU_instr, BGEU_instr;
-wire take_branch;
+output wire branch,jal,jalr;
 wire [1:0]ALUOp;
-assign BEQ_instr  = branch & (funct3 == 3'b000);
-assign BNE_instr  = branch & (funct3 == 3'b001);
-assign BLT_instr  = branch & (funct3 == 3'b100);
-assign BGE_instr  = branch & (funct3 == 3'b101);
-assign BLTU_instr = branch & (funct3 == 3'b110);
-assign BGEU_instr = branch & (funct3 == 3'b111);
-assign take_branch =
-       (BEQ_instr  &  Z ) |
-       (BNE_instr  & ~Z ) |
-       (BLT_instr  &  L ) |
-       (BGE_instr  & ~L ) |
-       (BLTU_instr &  LU) |
-       (BGEU_instr & ~LU);
-assign PCSrc[0] = take_branch | jalr;
-assign PCSrc[1]=jal;
 assign RegWrite=(Op==7'b0000011||Op==7'b0110011||Op==7'b1101111||Op==7'b1100111||Op==7'b0010011)?1'b1:1'b0;
 assign ImmSrc=(Op==7'b0000011||Op==7'b0110011||Op==7'b1100111||Op==7'b0010011)?2'b00:
               (Op==7'b0100011)?2'b01:
