@@ -4,7 +4,7 @@ reg clk,rst;
 PipelinedTop PT(.clk(clk),.reset(rst));
 initial 
 begin
-    $dumpfile("pipelined.vcd");
+    $dumpfile("SingleCycle.vcd");
     $dumpvars(0);
 end
 initial 
