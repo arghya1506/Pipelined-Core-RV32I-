@@ -1,6 +1,7 @@
-module ImmGen(
-     
-);
+module ImmGen(instr,ImmSrc,ImmExt);
+input wire [31:0]instr;
+output wire [31:0]ImmExt;
+input wire [1:0]ImmSrc;
 wire [31:0] imm_I;
 wire [31:0] imm_S;
 wire [31:0] imm_B;

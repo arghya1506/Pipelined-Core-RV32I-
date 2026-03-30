@@ -3,7 +3,7 @@ module Control_Unit(Op,funct3,funct7,ResultSrc,ALUSrc,ImmSrc,MemWrite,
 input wire [6:0]funct7;
 input wire [6:0]Op;
 input wire [2:0]funct3;
-output wire [1:0],ResultSrc,ALUSrc;
+output wire [1:0]ResultSrc,ALUSrc;
 output wire MemWrite,RegWrite;
 output wire [1:0]ImmSrc;
 output wire [2:0]ALU_Control;
