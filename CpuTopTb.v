@@ -4,7 +4,7 @@ reg clk,rst;
 CpuTop Risc_5(.clk(clk),.reset(rst));
 initial 
 begin
-    $dumpfile("SingleCycle.vcd");
+    $dumpfile("pipelined.vcd");
     $dumpvars(0);
 end
 initial 
