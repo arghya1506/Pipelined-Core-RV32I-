@@ -9,7 +9,7 @@ module EU(RD1E,RD2E,RDE,ALUSrcE,ALU_ControlE,PC_OutE,PC_Plus4E,ImmExtE,
         input wire [1:0]ALUSrcE,ResultSrcE;
         input wire clk,reset_n,RegWriteE,MemWriteE;
         output reg  [31:0]ALUResultM,WriteDataM,PC_Plus4M;
-        output reg [4:0]RDM
+        output reg [4:0]RDM;
         output wire [31:0]PC_TargetE;
         output reg  RegWriteM,MemWriteM;
         output wire VE,CE,NE;
