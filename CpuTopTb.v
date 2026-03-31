@@ -1,7 +1,7 @@
 `include "PipelinedTop.v"
 module CpuTopTb();
 reg clk,rst;
-PipelinedTop PT(.clk(clk),.reset(rst));
+PipelinedTop PT(.clk(clk),.reset_n(rst));
 initial 
 begin
     $dumpfile("pipelined.vcd");
