@@ -1,6 +1,6 @@
-module InstructionMem(A,RD);
+module InstructionMem(A,RD_Mem);
 input wire [31:0]A;
-output wire[31:0]RD;
+output wire[31:0]RD_Mem;
 reg [31:0]mem [1023:0];
 integer i;
 initial begin
@@ -27,5 +27,5 @@ initial begin
 
 
 end
-assign RD=mem[A[11:2]];
+assign RD_Mem=32'h00000013;
 endmodule

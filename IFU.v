@@ -7,7 +7,7 @@ input [31:0]PC_TargetE;
 output reg [31:0]InstrD,PC_OutD,PC_Plus4D;
 wire [31:0] pc_nextF,pc_outF,PC_Plus4F,InstrF;
 PC ProgramCounter(.clk(clk),.reset_n(reset_n),.pc_next(pc_nextF),.pc_out(pc_outF));
-InstructionMem IM(.A(pc_outF),.RD(InstrF));
+InstructionMem IM(.A(pc_outF),.RD_Mem(InstrF));
 assign PC_Plus4F = pc_outF + 32'd4;
 assign pc_nextF =
         (PCSrcE == 2'b00) ? PC_Plus4F :
