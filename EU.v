@@ -1,7 +1,9 @@
 `include "ALU_Unit.v"
-module EU(RD1E,RD2E,RDE,ALUSrcE,ALU_ControlE,PC_OutE,PC_Plus4E,ImmExtE,
+module EU(clk,reset_n,RD1E,RD2E,RDE,ALUSrcE,ALU_ControlE,PC_OutE,PC_Plus4E,ImmExtE,
           RegWriteE,MemWriteE,ResultSrcE,BranchE,JumpLinkE,JumpLinkRegisterE,funct3,
-          RDM,ALUResultM,RegWriteM,MemWriteM,ResultSrcM,WriteDataM,PC_Plus4M,PC_TargetE,PCSrcE,VE,NE,CE);
+          RDM,ALUResultM,RegWriteM,MemWriteM,ResultSrcM,WriteDataM,PC_Plus4M,PC_TargetE,PCSrcE,VE,NE,CE
+        );
+
         input wire [31:0]RD1E,RD2E,PC_OutE,PC_Plus4E,ImmExtE;
         input wire[4:0]RDE;
         input wire BranchE, JumpLinkE, JumpLinkRegisterE;
@@ -14,8 +16,10 @@ module EU(RD1E,RD2E,RDE,ALUSrcE,ALU_ControlE,PC_OutE,PC_Plus4E,ImmExtE,
         output reg  RegWriteM,MemWriteM;
         output wire VE,CE,NE;
         output wire [1:0]PCSrcE;
-        output reg [1:0] ResultSrcM; 
-        ALU_Unit Alu(.A(RD1E),.B(SrcBE),.ALU_Control(ALU_ControlE),
+        output reg [1:0] ResultSrcM;
+
+    ALU_Unit Alu(.A(RD1E),
+                 .B(SrcBE),.ALU_Control(ALU_ControlE),
                             .R(ALUResultE),.Z(ZE),.N(NE),.C(CE),.V(VE),.L(LE),.LU(LUE));
         wire ZE,LE,LUE;
         wire branch,jal,jalr;

@@ -1,5 +1,5 @@
 `include "PipelinedTop.v"
-module CpuTopTb();
+module PipelinedTopTb();
 reg clk,rst;
 PipelinedTop PT(.clk(clk),.reset_n(rst));
 initial 

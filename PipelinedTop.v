@@ -88,6 +88,8 @@ module PipelinedTop(input wire clk, reset_n);
     // EU
     // ============================================================
     EU eu (
+        .clk(clk),
+        .reset_n(reset_n),
         .RD1E(RD1E),
         .RD2E(RD2E),
         .RDE(RDE),

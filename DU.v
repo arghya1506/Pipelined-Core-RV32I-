@@ -9,9 +9,11 @@ module DU(input wire [31:0]InstrD,PC_OutD,PC_Plus4D,ResultW,
           output reg BranchE,JumpLinkE,JumpLinkRegisterE,
           output reg[2:0]ALU_ControlE,funct3E,
           output reg[4:0]RDE,
-          output reg [31:0]PC_Plus4E,PC_OutE,ImmExtE,RD1E,RD2E);
-          wire [1:0]ImmSrcD,ResultSrcD,ALUSrcD;
-          wire RegWriteD,MemWriteD,BranchD,JumpLinkRegisterD,JumpLinkD;
+          output reg [31:0]PC_Plus4E,PC_OutE,ImmExtE,RD1E,RD2E
+        );
+
+    wire [1:0]ImmSrcD,ResultSrcD,ALUSrcD;
+    wire RegWriteD,MemWriteD,BranchD,JumpLinkRegisterD,JumpLinkD;
  
           wire [2:0] ALU_ControlD;
           wire [31:0]ImmExtD,RD1D,RD2D;
